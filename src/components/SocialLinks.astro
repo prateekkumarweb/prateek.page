@@ -1,0 +1,44 @@
+---
+import IconGitHub from "~icons/simple-icons/github";
+import IconBluesky from "~icons/simple-icons/bluesky";
+import IconX from "~icons/simple-icons/x";
+import IconLinkedIn from "~icons/simple-icons/linkedin";
+
+const links = [
+  {
+    href: "https://github.com/prateekkumarweb",
+    label: "GitHub",
+    Icon: IconGitHub,
+  },
+  {
+    href: "https://www.linkedin.com/in/prateekkumarweb/",
+    label: "LinkedIn",
+    Icon: IconLinkedIn,
+  },
+  {
+    href: "https://bsky.app/profile/prateek.page",
+    label: "Bluesky",
+    Icon: IconBluesky,
+  },
+  { href: "https://x.com/prateekkumarweb", label: "X", Icon: IconX },
+];
+---
+
+<ul class="flex flex-wrap items-center gap-5">
+  {
+    links.map(({ href, label, Icon }) => (
+      <li>
+        <a
+          href={href}
+          target="_blank"
+          rel="me"
+          aria-label={label}
+          title={label}
+          class="text-ink-soft hover:text-accent transition-colors"
+        >
+          <Icon class="size-5" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -8,15 +8,15 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "astro": "astro",
     "fmt": "prettier --write . \"**/*.astro\""
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-satteri": "^0.3.8",
     "@astrojs/mdx": "^7.0.8",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/geist": "^6.0.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
@@ -27,6 +27,7 @@
     "unplugin-icons": "^23.0.1"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@iconify/json": "^2.2.574",
     "@types/node": "^26.6.12",
     "prettier": "^3.10.3",

@@ -11,18 +11,15 @@ const published = posts.filter((post) => post.data.publish);
 const displayed = limit ? published.slice(0, limit) : published;
 ---
 
-<ul class="divide-y divide-slate-100 dark:divide-slate-800">
+<ul class="divide-rule max-w-3xl divide-y">
   {
     displayed.map((post) => (
       <li class="py-2.5">
         <div class="flex items-baseline justify-between gap-4">
-          <a
-            href={`/post/${post.id}/`}
-            class="hover:text-primary dark:hover:text-primary-muted text-sm text-slate-800 no-underline hover:underline dark:text-slate-100"
-          >
+          <a href={`/post/${post.id}/`} class="accent-link">
             {post.data.title}
           </a>
-          <span class="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+          <span class="text-ink-soft shrink-0 text-sm lining-nums tabular-nums">
             {post.data.date.toLocaleDateString("en-US", {
               year: "numeric",
               month: "short",

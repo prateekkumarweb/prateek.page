@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import TagList from "@/components/TagList.astro";
+import SocialLinks from "@/components/SocialLinks.astro";
 import MarkdownBody from "@/components/MarkdownBody.astro";
 import type { CollectionEntry } from "astro:content";
 
@@ -20,18 +21,34 @@ const imageUrl = frontmatter.image;
 ---
 
 <BaseLayout title={frontmatter.title + " | Prateek Kumar"} image={imageUrl}>
-  {
-    imageUrl && (
-      <img src={imageUrl} alt="banner image" class="mb-6 w-full rounded-lg" />
-    )
-  }
+  <article class="mx-auto max-w-4xl">
+    <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href="/"
+        class="text-ink hover:text-accent font-semibold tracking-tight transition-colors"
+        >Prateek Kumar</a
+      >
+      <SocialLinks />
+    </div>
+    {
+      imageUrl && (
+        <img
+          src={imageUrl}
+          alt=""
+          class="mb-10 max-h-112 w-full rounded-sm object-cover"
+        />
+      )
+    }
 
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-    <TagList tags={frontmatter.tags} />
-    <time class="text-sm text-slate-500 dark:text-slate-500">{dateString}</time>
-  </div>
+    <div class="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      <time class="text-ink-soft text-sm lining-nums tabular-nums">
+        {dateString}
+      </time>
+      <TagList tags={frontmatter.tags} />
+    </div>
 
-  <MarkdownBody>
-    <slot />
-  </MarkdownBody>
+    <MarkdownBody>
+      <slot />
+    </MarkdownBody>
+  </article>
 </BaseLayout>

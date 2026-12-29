@@ -1,0 +1,69 @@
+---
+// Newest first, read top to bottom.
+const timeline = [
+  {
+    year: "2025",
+    org: "Astra Tech",
+    href: "https://astratech.ae/",
+    role: "Senior Rust Engineer",
+    place: "Abu Dhabi, UAE",
+    current: true,
+  },
+  {
+    year: "2024",
+    org: "ByteDance",
+    href: "https://www.bytedance.com/",
+    role: "Software Engineer",
+    place: "Dubai, UAE",
+  },
+  {
+    year: "2021",
+    org: "Apple",
+    href: "https://www.apple.com/",
+    role: "Software Engineer",
+    place: "Hyderabad, India",
+  },
+  {
+    year: "2019",
+    org: "AQR Capital Management",
+    href: "https://www.aqr.com/",
+    role: "Analyst",
+    place: "Bengaluru, India",
+  },
+  {
+    year: "2018",
+    org: "The University of Tokyo",
+    href: "https://ijep.t.u-tokyo.ac.jp/",
+    role: "Research Intern",
+    place: "Tokyo, Japan",
+  },
+];
+---
+
+<section aria-labelledby="experience">
+  <h2 id="experience" class="sr-only">Experience</h2>
+  <ol class="border-rule space-y-6 border-l pl-6">
+    {
+      timeline.map((stop) => (
+        <li class="relative">
+          <span
+            class:list={[
+              "absolute top-1.5 -left-7 size-2 rounded-full",
+              stop.current ? "bg-accent" : "bg-ink-soft",
+            ]}
+            aria-hidden="true"
+          />
+          <p class="flex items-baseline gap-3">
+            <span class="text-ink-soft text-sm tabular-nums">{stop.year}</span>
+            <a href={stop.href} target="_blank" class="accent-link font-medium">
+              {stop.org}
+            </a>
+          </p>
+          <p class="text-ink-soft mt-0.5 text-sm">
+            {stop.role}, {stop.place}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

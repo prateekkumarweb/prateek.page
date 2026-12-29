@@ -6,12 +6,6 @@ interface Props {
 const { tags } = Astro.props;
 ---
 
-<div class="flex flex-wrap gap-2">
-  {
-    tags.map((tag) => (
-      <span class="bg-primary/10 text-primary dark:bg-primary-muted/20 dark:text-primary-muted rounded-full px-3 py-0.5 text-xs font-medium">
-        {tag}
-      </span>
-    ))
-  }
-</div>
+<ul class="text-ink-soft flex flex-wrap gap-x-3 gap-y-1 text-sm italic">
+  {tags.map((tag) => <li>#{tag}</li>)}
+</ul>

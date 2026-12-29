@@ -1,3 +1,4 @@
+@import "@fontsource-variable/geist";
 @import "tailwindcss";
 
 @plugin "@tailwindcss/forms";
@@ -7,9 +8,71 @@
 
 @theme {
   --font-sans:
-    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, sans-serif;
-  --color-primary: #123456;
-  --color-primary-hover: #0e2a45;
-  --color-primary-muted: #2d6aad;
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Semantic palette, swapped for dark mode */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+}
+
+@layer base {
+  :root {
+    --paper: var(--color-white);
+    --ink: var(--color-neutral-900);
+    --ink-soft: var(--color-neutral-600);
+    --rule: var(--color-neutral-200);
+    --accent: var(--color-blue-700);
+  }
+
+  .dark {
+    --paper: var(--color-neutral-950);
+    --ink: var(--color-neutral-100);
+    --ink-soft: var(--color-neutral-300);
+    --rule: var(--color-neutral-800);
+    --accent: var(--color-blue-400);
+  }
+
+  html {
+    @apply bg-paper text-ink font-sans text-base;
+  }
+
+  ::selection {
+    @apply bg-accent/20;
+  }
+
+  a,
+  button {
+    @apply focus-visible:outline-accent rounded-xs focus-visible:outline-2 focus-visible:outline-offset-3;
+  }
+}
+
+@utility accent-link {
+  @apply decoration-rule hover:text-accent hover:decoration-accent underline decoration-1 underline-offset-4 transition-colors;
+}
+
+@utility quiet-link {
+  @apply text-ink-soft hover:text-accent transition-colors;
+}
+
+/* Typography plugin colors mapped to the palette. */
+@utility prose-ink {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink-soft);
+  --tw-prose-quote-borders: var(--color-rule);
+  --tw-prose-counters: var(--color-ink-soft);
+  --tw-prose-bullets: var(--color-ink-soft);
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-captions: var(--color-ink-soft);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-rule);
+  --tw-prose-td-borders: var(--color-rule);
 }

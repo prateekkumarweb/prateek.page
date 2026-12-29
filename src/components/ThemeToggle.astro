@@ -4,28 +4,28 @@ import IconHeroiconsOutlineMoon from "~icons/heroicons-outline/moon";
 import IconHeroiconsOutlineSystem from "~icons/heroicons-outline/computer-desktop";
 ---
 
-<div
-  class="inline-flex gap-0.5 rounded-full border border-slate-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
-  title="Switch theme"
->
+<div class="inline-flex gap-0.5" role="group" aria-label="Color theme">
   <button
-    class="hover:text-primary rounded-full p-1.5 text-slate-500 transition-colors dark:text-slate-400 dark:hover:text-white"
+    class="pk-theme-btn"
     id="toggle-theme-light"
-    aria-label="Light Theme"
+    aria-label="Light theme"
+    title="Light theme"
   >
     <IconHeroiconsOutlineSun class="h-4 w-4" />
   </button>
   <button
-    class="hover:text-primary rounded-full p-1.5 text-slate-500 transition-colors dark:text-slate-400 dark:hover:text-white"
+    class="pk-theme-btn"
     id="toggle-theme-dark"
-    aria-label="Dark Theme"
+    aria-label="Dark theme"
+    title="Dark theme"
   >
     <IconHeroiconsOutlineMoon class="h-4 w-4" />
   </button>
   <button
-    class="hover:text-primary rounded-full p-1.5 text-slate-500 transition-colors dark:text-slate-400 dark:hover:text-white"
+    class="pk-theme-btn"
     id="toggle-theme-system"
-    aria-label="System Theme"
+    aria-label="Match system theme"
+    title="Match system theme"
   >
     <IconHeroiconsOutlineSystem class="h-4 w-4" />
   </button>
@@ -34,8 +34,11 @@ import IconHeroiconsOutlineSystem from "~icons/heroicons-outline/computer-deskto
 <style is:global>
   @reference "../styles/global.css";
 
+  .pk-theme-btn {
+    @apply text-ink-soft cursor-pointer p-1 opacity-60 transition-opacity hover:opacity-100;
+  }
   .pk-theme-selected {
-    @apply text-primary bg-white shadow-sm dark:bg-slate-700 dark:text-white;
+    @apply text-ink opacity-100;
   }
 </style>
 

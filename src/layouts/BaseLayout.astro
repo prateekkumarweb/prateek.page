@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
 import Footer from "@/components/Footer.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
 
 interface Props {
   title?: string;
@@ -22,12 +21,6 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#123456" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&display=swap"
-      rel="stylesheet"
-    />
 
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -63,12 +56,9 @@ const {
       }
     </style>
   </head>
-  <body
-    class="min-h-screen bg-white font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100"
-  >
-    <div class="mx-auto flex min-h-screen max-w-4xl flex-col px-6">
-      <SiteHeader />
-      <main class="grow py-10">
+  <body class="min-h-screen antialiased">
+    <div class="flex min-h-screen w-full flex-col px-6 sm:px-10 lg:px-16">
+      <main class="grow pt-10 pb-24 sm:pt-12">
         <slot />
       </main>
       <Footer />
