@@ -256,5 +256,11 @@
     requestAnimationFrame(frame);
   }
 
-  document.querySelectorAll<HTMLCanvasElement>("[data-math-bg]").forEach(mount);
+  // Wait for styles so colours and canvas size resolve correctly
+  const init = () =>
+    document
+      .querySelectorAll<HTMLCanvasElement>("[data-math-bg]")
+      .forEach(mount);
+  if (document.readyState === "complete") init();
+  else window.addEventListener("load", init, { once: true });
 </script>
